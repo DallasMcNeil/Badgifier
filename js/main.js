@@ -132,8 +132,8 @@ var settings = {
     customScheduleColors: false,
     customScheduleColorsCode: "",
     colorFromStage: false,
-    qrcodeLink: "https://live.worldcubeassociation.org/",
-    qrcodeMessage: "Live results and full schedule available on WCA Live. Good luck and have fun!",
+    qrcodeLink: "https://worldcubeassociation.org/",
+    qrcodeMessage: "Live results and full schedule available on the WCA website. Good luck and have fun!",
     drawOuterBorders: false,
     placeholderQuantity: 1,
     placeholderName: "",
@@ -241,6 +241,14 @@ function loadCountryFlags() {
     }
 }
 
+// Set the QR Code Link to the integrated results page for the competition
+function setQrLinkToIntegratedResults() {
+    let link = `https://worldcubeassociation.org/competitions/${wcif.id}/live`;
+    settings.qrcodeLink = link;
+    $("#qrCodeLink")[0].value = link;
+    updateQrCode();
+}
+
 // Load a WCIF file from the user
 function readWCIF(input) {
     // Get file
@@ -255,6 +263,7 @@ function readWCIF(input) {
 
             getActivities()
             loadCountryFlags()
+            setQrLinkToIntegratedResults()
         } catch {
             setWcifStatus("Invalid WCIF file provided: Couldn't parse JSON", STATUS_MODE_ERROR)
             return
@@ -286,6 +295,7 @@ function fetchWCIF() {
                 setWcifStatus("Loaded WCIF", STATUS_MODE_INFO)
                 getActivities()
                 loadCountryFlags()
+                setQrLinkToIntegratedResults()
             } catch (error) {
                 console.error(error)
                 setWcifStatus("Invalid WCIF ", STATUS_MODE_ERROR)
@@ -301,6 +311,7 @@ function useDemoWCIF() {
     setWcifStatus("Loaded demo WCIF", STATUS_MODE_INFO)
     getActivities()
     loadCountryFlags()
+    setQrLinkToIntegratedResults()
 }
 
 // Read badge background image from user

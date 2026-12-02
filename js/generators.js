@@ -373,7 +373,7 @@ function drawTextBox(doc, text, align, x, y, w, h, fillColor = [255, 255, 255], 
     let xPadding = h * 0.1
     let yPadding = h * 0.78
     let xPaddingIcon = xPadding
-    let yPaddingIcon = h * 0.85
+    let yPaddingIcon = h * 0.9
     if (icon) {
         xPadding += h * 1
     }
@@ -703,7 +703,7 @@ function addPortraitNameBadgeWithDimensions(doc, index, badgeWidth, badgeHeight,
         }
         doc.setTextColor(0, 0, 0)
 
-        let logoHeight = Math.min(10, halfWidth / 8)
+        let logoHeight = Math.min(10, halfWidth / 9)
 
         // Add logos
         let wcaRatio = $("#wca-img").width() / $("#wca-img").height()
